@@ -1,0 +1,7 @@
+{
+  "google-monitoring": {
+    "type": "http",
+    "url": "https://monitoring.googleapis.com/mcp",
+    "headersHelper": "zsh ~/.claude/scripts/gcloud-mcp-headers.zsh"
+  }
+}
