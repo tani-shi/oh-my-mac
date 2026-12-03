@@ -1,0 +1,7 @@
+{
+  "observability": {
+    "type": "stdio",
+    "command": "npx",
+    "args": ["-y", "@google-cloud/observability-mcp@0.2.3"]
+  }
+}

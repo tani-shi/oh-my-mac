@@ -68,8 +68,8 @@ install-common:
 	@brew bundle --quiet --no-upgrade --file=config/homebrew/Brewfile.install-only
 	@$(MAKE) install-uv-tools
 	@$(MAKE) install-config-tools
-	@$(MAKE) sync-config
 	@$(MAKE) install-claude
+	@$(MAKE) sync-config
 	@$(MAKE) install-node
 	@$(MAKE) install-terraform
 	@$(MAKE) install-ntn
