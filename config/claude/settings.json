@@ -69,7 +69,11 @@
       "mcp__claude_ai_Notion__notion-fetch",
       "mcp__claude_ai_Notion__notion-get-*",
       "mcp__claude_ai_Notion__notion-query-*",
-      "mcp__claude_ai_Notion__notion-search"
+      "mcp__claude_ai_Notion__notion-search",
+      "mcp__observability__list_alert_policies",
+      "mcp__observability__list_alerts",
+      "mcp__observability__list_metric_descriptors",
+      "mcp__observability__list_time_series"
     ],
     "deny": [
       "Edit(**/*.jks)",

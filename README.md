@@ -71,6 +71,7 @@ Apps in this list use their own updaters. Both `make install` and `make update` 
 | `config/git/ignore` | `~/.config/git/ignore` |
 | `config/claude/settings.json` | `~/.claude/settings.json` |
 | `config/claude/keybindings.json` | `~/.claude/keybindings.json` |
+| `config/claude/mcp-servers.json` | `~/.claude.json` (user-scope MCP servers, registered with `claude mcp`) |
 | `config/codex/config.toml` | `~/.codex/config.toml` |
 | `config/vscode/settings.json` | `~/Library/Application Support/Code/User/settings.json` |
 | `config/iterm2/profile.json` | `~/Library/Application Support/iTerm2/DynamicProfiles/profile.json` |
@@ -109,6 +110,15 @@ ssh-keygen
 gh auth login
 # Protocol: SSH / Key: id_ed25519
 ```
+
+### Google Cloud
+
+```bash
+gcloud auth login
+gcloud auth application-default login
+```
+
+The Cloud Observability MCP server reads metrics for Claude Code with the second login.
 
 ### Notion CLI
 

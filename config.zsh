@@ -69,6 +69,8 @@ CLAUDE_SETTINGS="$HOME/.claude/settings.json"
 REPO_SETTINGS="$SCRIPT_DIR/config/claude/settings.json"
 CLAUDE_KEYBINDINGS="$HOME/.claude/keybindings.json"
 REPO_KEYBINDINGS="$SCRIPT_DIR/config/claude/keybindings.json"
+CLAUDE_STATE="$HOME/.claude.json"
+REPO_MCP_SERVERS="$SCRIPT_DIR/config/claude/mcp-servers.json"
 ITERM_PROFILE_SRC="$SCRIPT_DIR/config/iterm2/profile.json"
 ITERM_PROFILE_DST="$HOME/Library/Application Support/iTerm2/DynamicProfiles/profile.json"
 ITERM_PROFILE_BASE="$HOME/Library/Application Support/oh-my-mac/iterm2-profile-baseline.json"
@@ -201,6 +203,46 @@ merge_json_config() {
       changes=$((changes + 1))
     fi
   fi
+}
+
+# User-scope MCP servers live in ~/.claude.json, which Claude Code rewrites with
+# its own state, so servers are registered through the CLI instead of merged.
+sync_claude_mcp_servers() {
+  local names name expected current
+  names=$(jq -r 'keys[]' "$REPO_MCP_SERVERS")
+  for name in ${(f)names}; do
+    expected=$(jq -S --arg name "$name" '.[$name]' "$REPO_MCP_SERVERS")
+    current=null
+    if [[ -f "$CLAUDE_STATE" ]]; then
+      current=$(jq -S --arg name "$name" '.mcpServers[$name]' "$CLAUDE_STATE")
+    fi
+    [[ "$current" == "$expected" ]] && continue
+    if [[ "$MODE" == "diff" ]]; then
+      echo ""
+      echo "Claude Code MCP server $name:"
+      diff <(echo "$current") <(echo "$expected") || true
+      diffs=$((diffs + 1))
+      continue
+    fi
+    if ! command -v claude &>/dev/null; then
+      print -u2 "Error: claude not found while config/claude/mcp-servers.json declares MCP servers"
+      return 1
+    fi
+    if [[ "$current" == "null" ]]; then
+      claude mcp add-json --scope user "$name" "$expected" >/dev/null
+    else
+      # add-json cannot overwrite, so the old definition is removed first and
+      # restored when the new one is rejected.
+      claude mcp remove --scope user "$name" >/dev/null
+      if ! claude mcp add-json --scope user "$name" "$expected" >/dev/null; then
+        claude mcp add-json --scope user "$name" "$current" >/dev/null
+        print -u2 "Error: Claude Code rejected MCP server $name; restored the previous definition"
+        return 1
+      fi
+    fi
+    echo "Registered Claude Code MCP server: $name"
+    changes=$((changes + 1))
+  done
 }
 
 merge_codex_config() {
@@ -466,6 +508,7 @@ sync_instructions "$SCRIPT_DIR/config/codex/instructions.md" "$HOME/.codex/AGENT
 remove_claude_orphans
 merge_json_config "Claude Code settings" "$CLAUDE_SETTINGS" "$REPO_SETTINGS" "$JQ_SETTINGS_MERGE" '{}'
 sync_file "$REPO_KEYBINDINGS" "$CLAUDE_KEYBINDINGS" "config/claude/keybindings.json"
+sync_claude_mcp_servers
 merge_codex_config
 sync_iterm_profile
 if [[ -f "$REPO_VSCODE_SETTINGS" ]]; then

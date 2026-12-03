@@ -25,5 +25,6 @@ This repository configures a macOS workstation.
 
 - Pin config-tools packages with `==` in `config/uv/config-tools.txt`.
 - Remote Sheldon plugins use tags, or revisions when no tag exists.
+- MCP server packages in `config/claude/mcp-servers.json` use exact versions.
 - uv tools use tags or commits except the intentionally HEAD-tracking `agent-sentinel` and `claude-sessions`.
 - tenv uses a project's `.terraform-version` as is. Otherwise it resolves `required_version` capped by `config/tenv/terraform-version`; raise that file when a project needs a newer Terraform.
