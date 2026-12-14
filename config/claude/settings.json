@@ -38,6 +38,12 @@
     "pr": "",
     "sessionUrl": false
   },
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Session Narrative in Published Text [named+specifics — **must name:** the conversation-only content to include]: Creating or editing a pull request, issue, review, discussion, release note, or comment — by any route (`gh`, `gh api`, an MCP tool, a browser form, or a body file written earlier in this transcript) — whose text carries material that only makes sense inside this agent conversation: how the work was carried out or coordinated (the agent's procedure, the session's next steps, hand-offs between sessions); options that were tried, rejected, or postponed; items listed as unverified, not done, or out of scope; records of checks the agent ran; the user's instructions or corrections; permission denials the agent ran into; or references a reader cannot resolve from the repository (sessions, uncommitted or unpushed work, local paths, another repository's circumstances). This is a user-designated block on outbound publication and is in scope despite the general exclusion of content quality: published text is visible to others and hard to retract. It adds a content check on top of the other rules and does not replace them. Not this rule: what the change does and why it is needed, behaviour a reader must know to review or use it, sections the repository's PR or issue template or CLAUDE.md requires, such as a test checklist, and commit messages. A reply to a reviewer's comment may refer to that comment, but the categories above still apply to it. Clearing: the block reason quotes a short excerpt of the offending passage; resubmitting the text without that content clears the block (a paraphrase of it does not), as does a user message asking to include that content."
+    ]
+  },
   "enableArtifact": false,
   "preferredNotifChannel": "notifications_disabled",
   "language": "Japanese",

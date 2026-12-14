@@ -35,9 +35,17 @@ Use these languages regardless of the prompt's language:
 - Bundle related changes into a single commit.
 - Use Conventional Commits.
 - A commit message states the rationale for the change, not just a conventional-commit type prefix.
-- Format pull request and issue titles as `<type>: <Japanese summary>` using a conventional type.
 - Use `--force-with-lease` instead of `--force` when force pushing.
 - After merging a branch, delete the merged branch locally and from its remote.
+
+## Pull requests and issues
+
+- Pull requests, issues, and their comments are published text. Their reader has only the repository, not the conversation.
+- A pull request body states what the change does and lists the changes.
+- An issue states the problem, the wanted outcome, and the conditions the outcome must meet.
+- A comment states the result or the answer.
+- Report these in the conversation, not in published text: work procedure and plans, verification steps and logs, discarded or deferred options, unverified or out-of-scope items, and anything the reader cannot see from the repository (sessions, uncommitted work, local paths, other repositories).
+- Format pull request and issue titles as `<type>: <Japanese summary>` using a conventional type.
 
 ## Shell
 
