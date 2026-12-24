@@ -61,6 +61,11 @@
   "skillOverrides": {
     "auto-mode-setup": "off"
   },
+  "deniedMcpServers": [
+    {
+      "serverName": "claude.ai Claude Docs"
+    }
+  ],
   "permissions": {
     "allow": [
       "Glob",
